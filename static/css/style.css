@@ -1,0 +1,243 @@
+
+/* GENERAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f4f8;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #172554, #4338ca, #6d28d9);
+    color: white;
+    padding: 45px 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(30, 41, 59, 0.15);
+}
+
+header h1 {
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+header p {
+    font-size: 16px;
+    color: #e0e7ff;
+}
+
+/* MAIN CONTAINER */
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+/* SUMMARY CARDS */
+.summary {
+    display: flex;
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    flex: 1;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e8eaf2;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.10);
+}
+
+.card h3 {
+    margin-bottom: 14px;
+    color: #64748b;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.card p {
+    font-size: 30px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+/* WELCOME SECTION */
+.welcome {
+    background: linear-gradient(135deg, #ffffff, #eef2ff);
+    padding: 45px 30px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e0e7ff;
+}
+
+.welcome h2 {
+    margin-bottom: 12px;
+    color: #312e81;
+    font-size: 26px;
+}
+
+.welcome p {
+    margin-bottom: 25px;
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* BUTTONS */
+button,
+.welcome a {
+    display: inline-block;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover,
+.welcome a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(79, 70, 229, 0.25);
+}
+
+/* TRANSACTIONS */
+.transactions {
+    background: white;
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e8eaf2;
+    overflow-x: auto;
+}
+
+.transactions h2 {
+    margin-bottom: 22px;
+    color: #312e81;
+    font-size: 23px;
+}
+
+.transactions table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.transactions th,
+.transactions td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.transactions th {
+    background: #eef2ff;
+    color: #3730a3;
+    font-weight: 700;
+}
+
+.transactions tr:hover {
+    background: #f8faff;
+}
+
+/* MONTHLY BUDGET */
+#monthly-budget {
+    margin-top: 30px;
+    margin-bottom: 30px;
+    padding: 30px;
+    display: block;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e8eaf2;
+}
+
+#monthly-budget h2 {
+    color: #312e81;
+    margin-bottom: 15px;
+}
+
+#monthly-budget form {
+    margin: 20px 0;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#monthly-budget input {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+#monthly-budget input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+/* CHARTS */
+canvas {
+    max-width: 100%;
+}
+
+/* LINKS */
+.transactions a {
+    color: #4f46e5;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.transactions a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 28px;
+    }
+
+    main {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .summary {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    .welcome {
+        padding: 30px 18px;
+    }
+
+    .transactions,
+    #monthly-budget {
+        padding: 20px;
+    }
+}

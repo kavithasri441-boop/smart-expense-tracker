@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Expense Tracker</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Smart Expense Tracker</h1>
+        <p>Manage your money. Track your expenses. Stay in control.</p>
+    </header>
+
+    <main>
+
+        <!-- Summary Cards -->
+        <section class="summary">
+
+            <div class="card">
+                <h3>Total Income</h3>
+                <p>₹{{ total_income }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Expenses</h3>
+                <p>₹{{ total_expenses }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Balance</h3>
+                <p>₹{{ balance }}</p>
+            </div>
+
+        </section>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome">
+
+            <h2>Welcome to your Expense Tracker</h2>
+
+            <p>
+                Start adding your income and expenses to manage
+                your personal finances.
+            </p>
+
+            <a href="/add-transaction">
+                <button>Add Transaction</button>
+            </a>
+
+        </section>
+
+
+        <!-- Monthly Budget Section -->
+        <section class="transactions" id="monthly-budget">
+
+            <h2>Monthly Budget</h2>
+
+            <p>Set your monthly spending limit and track your progress.</p>
+
+            <form action="/set-budget" method="POST">
+
+                <label>Set Your Monthly Budget (₹)</label>
+
+                <input
+                    type="number"
+                    name="amount"
+                    min="1"
+                    step="0.01"
+                    placeholder="Enter your budget"
+                    required
+                >
+
+                <button type="submit">Save Budget</button>
+
+            </form>
+
+            <div>
+
+                <h3>Monthly Budget: ₹{{ monthly_budget }}</h3>
+
+                <h3>Amount Spent: ₹{{ monthly_spent }}</h3>
+
+                <h3>Remaining Budget: ₹{{ remaining_budget }}</h3>
+
+                {% if monthly_budget > 0 and monthly_spent > monthly_budget %}
+
+                    <p style="color: red;">
+                        Warning! You have exceeded your monthly budget.
+                    </p>
+
+                {% elif monthly_budget > 0 %}
+
+                    <p style="color: green;">
+                        You are within your monthly budget!
+                    </p>
+
+                {% else %}
+
+                    <p>Please set a monthly budget to start tracking.</p>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- Expense Pie Chart -->
+        <section class="transactions">
+
+            <h2>Expense Analytics</h2>
+
+            <p>Understand where your money is going.</p>
+
+            <div style="width: 100%; max-width: 500px; margin: 30px auto;">
+
+                <canvas id="expenseChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- Monthly Bar Chart -->
+        <section class="transactions">
+
+            <h2>Monthly Expense Analysis</h2>
+
+            <p>Track your expenses month by month.</p>
+
+            <div style="width: 100%; max-width: 700px; margin: 30px auto;">
+
+                <canvas id="monthlyChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recent Transactions -->
+        <section class="transactions">
+
+            <h2>Recent Transactions</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for transaction in recent_transactions %}
+
+                    <tr>
+
+                        <td>{{ transaction[1] }}</td>
+
+                        <td>₹{{ transaction[2] }}</td>
+
+                        <td>{{ transaction[3] }}</td>
+
+                        <td>{{ transaction[4] }}</td>
+
+                        <td>{{ transaction[5] }}</td>
+
+                        <td>
+
+                            <a href="/edit-transaction/{{ transaction[0] }}">
+                                <button type="button">Edit</button>
+                            </a>
+
+                            <a
+                                href="/delete-transaction/{{ transaction[0] }}"
+                                onclick="return confirm('Are you sure you want to delete this transaction?')"
+                            >
+                                <button type="button">Delete</button>
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+
+    <!-- Expense Pie Chart JavaScript -->
+    <script>
+
+        const categories = {{ category_expenses | map(attribute=0) | list | tojson }};
+
+        const amounts = {{ category_expenses | map(attribute=1) | list | tojson }};
+
+        const ctx = document.getElementById('expenseChart');
+
+        new Chart(ctx, {
+
+            type: 'pie',
+
+            data: {
+
+                labels: categories,
+
+                datasets: [{
+                    label: 'Expenses',
+                    data: amounts,
+                    borderWidth: 1
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                plugins: {
+
+                    legend: {
+                        position: 'bottom'
+                    }
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+
+    <!-- Monthly Bar Chart JavaScript -->
+    <script>
+
+        const months = {{ monthly_expenses | map(attribute=0) | list | tojson }};
+
+        const monthlyAmounts = {{ monthly_expenses | map(attribute=1) | list | tojson }};
+
+        const monthlyCtx = document.getElementById('monthlyChart');
+
+        new Chart(monthlyCtx, {
+
+            type: 'bar',
+
+            data: {
+
+                labels: months,
+
+                datasets: [{
+
+                    label: 'Monthly Expenses (₹)',
+                    data: monthlyAmounts,
+                    borderWidth: 1
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                scales: {
+
+                    y: {
+                        beginAtZero: true
+                    }
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
